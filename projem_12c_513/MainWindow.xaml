@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:projem_12c_513"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800" WindowStartupLocation="CenterScreen">
+        Title="MainWindow" Height="450" Width="800" WindowStartupLocation="CenterScreen" Initialized="Window_Initialized">
     <Grid>
 
         <Grid.RowDefinitions>
@@ -20,16 +20,28 @@
             <Button x:Name="BtnKasa" Content="Kasa Durumu" Click="BtnKasa_Click" Margin="0,10,0,0" />
         </StackPanel>
 
-        <GroupBox Header="Bilgi Girişi" Margin="10" Grid.Row="0" HorizontalAlignment="Center" Width="500">
+        <GroupBox Header="Bilgi Girişi" Margin="10" Grid.Row="0" HorizontalAlignment="Center" Width="600">
             <StackPanel VerticalAlignment="Center">
 
                 <StackPanel Orientation="Horizontal" Margin="0,10,0,0" HorizontalAlignment="Center">
-                    <TextBlock Text="Daire Numarası:"/>
-                    <TextBox x:Name="TbDaireNo" Width="200" Margin="10,0,0,0"/>
+                    <TextBlock Text="Daire Numarası: "/>
+                    <ComboBox x:Name="CbDaireNo" Grid.Row="0"></ComboBox>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" Margin="0,10,0,0" HorizontalAlignment="Center">
-                    <TextBlock Text="Oturan Adı: "/>
-                    <TextBox x:Name="TbOturanAdi" Width="200"/>
+                    <CheckBox>Ocak</CheckBox>
+                    <CheckBox>Şubat</CheckBox>
+                    <CheckBox>Mart</CheckBox>
+                    <CheckBox>Nisan</CheckBox>
+                    <CheckBox>Mayıs</CheckBox>
+                    <CheckBox>Haziran</CheckBox>
+                    <CheckBox>Temmuz</CheckBox>
+                    <CheckBox>Ağustos</CheckBox>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,10,0,0" HorizontalAlignment="Center">
+                    <CheckBox>Eylül</CheckBox>
+                    <CheckBox>Ekim</CheckBox>
+                    <CheckBox>Kasım</CheckBox>
+                    <CheckBox>Aralık</CheckBox>
                 </StackPanel>
 
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
@@ -44,7 +56,18 @@
         <DataGrid x:Name="DgDaireler" AutoGenerateColumns="False" IsReadOnly="True" MinHeight="100" Grid.Row="1" SelectionChanged="DgAidatlar_SelectionChanged">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="Daire Numarası"/>
-                <DataGridTextColumn Header="Oturan Adı" />
+                <DataGridTextColumn Header="Ocak" />
+                <DataGridTextColumn Header="Şubat" />
+                <DataGridTextColumn Header="Mart" />
+                <DataGridTextColumn Header="Nisan" />
+                <DataGridTextColumn Header="Mayıs" />
+                <DataGridTextColumn Header="Haziran" />
+                <DataGridTextColumn Header="Temmuz" />
+                <DataGridTextColumn Header="Ağustos" />
+                <DataGridTextColumn Header="Eylül" />
+                <DataGridTextColumn Header="Ekim" />
+                <DataGridTextColumn Header="Kasım" />
+                <DataGridTextColumn Header="Aralık" />
             </DataGrid.Columns>
         </DataGrid>
         

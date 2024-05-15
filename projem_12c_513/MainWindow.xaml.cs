@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using System.Data.Common;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -58,6 +59,16 @@ namespace projem_12c_513
 
         private void DgAidatlar_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
+        }
+
+        private void Window_Initialized(object sender, EventArgs e)
+        {
+            var model = Db.Context.Daire.ToList();
+            foreach (var item in model)
+            {
+                CbDaireNo.Items.Add(item.DaireNumarasi);
+
+            }
         }
     }
 }
