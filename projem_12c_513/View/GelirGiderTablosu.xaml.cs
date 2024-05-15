@@ -134,5 +134,12 @@ namespace projem_12c_513.View
             DgGelirGider.SelectedItem = null;
             Temizle();
         }
+
+        private void BtnBack_Click(object sender, RoutedEventArgs e)
+        {
+            MainWindow mainWindow = new MainWindow();
+            mainWindow.Show();
+            this.Close();
+        }
     }
 }

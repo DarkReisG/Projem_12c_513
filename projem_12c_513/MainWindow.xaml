@@ -7,7 +7,46 @@
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800" WindowStartupLocation="CenterScreen">
     <Grid>
-        <Button x:Name="BtnDaire" Content="Daire" Click="BtnDaire_Click" Margin="20,33,681,342"/>
-        <Button x:Name="BtnGelirGider" Content="Gelir/Gider" Click="BtnGelirGider_Click" Margin="124,33,577,342" />
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+
+        <StackPanel HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10">
+            <Button x:Name="BtnDaire" Content="Daire" Click="BtnDaire_Click"/>
+            <Button x:Name="BtnGelirGider" Content="Gelir/Gider" Click="BtnGelirGider_Click" Margin="0,10" />
+            <Button x:Name="BtnYıllık" Content="Yıllık Rapor" Click="BtnYıllık_Click"/>
+            <Button x:Name="BtnKasa" Content="Kasa Durumu" Click="BtnKasa_Click" Margin="0,10,0,0" />
+        </StackPanel>
+
+        <GroupBox Header="Bilgi Girişi" Margin="10" Grid.Row="0" HorizontalAlignment="Center" Width="500">
+            <StackPanel VerticalAlignment="Center">
+
+                <StackPanel Orientation="Horizontal" Margin="0,10,0,0" HorizontalAlignment="Center">
+                    <TextBlock Text="Daire Numarası:"/>
+                    <TextBox x:Name="TbDaireNo" Width="200" Margin="10,0,0,0"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,10,0,0" HorizontalAlignment="Center">
+                    <TextBlock Text="Oturan Adı: "/>
+                    <TextBox x:Name="TbOturanAdi" Width="200"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+                    <Button x:Name="BtnYeni" Content="Yeni" Width="70" Height="25" Margin="0,0,10,0" Click="BtnYeni_Click"/>
+                    <Button x:Name="BtnEkle" Content="Ekle" Width="70" Height="25" Click="BtnEkle_Click"/>
+                    <Button x:Name="BtnSil" Content="Sil" Width="70" Height="25" Margin="10,0,0,0" Click="BtnSil_Click"/>
+                    <Button x:Name="BtnGüncelle" Content="Güncelle" Width="70" Height="25" Margin="10,0,0,0" Click="BtnGüncelle_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </GroupBox>
+
+        <DataGrid x:Name="DgDaireler" AutoGenerateColumns="False" IsReadOnly="True" MinHeight="100" Grid.Row="1" SelectionChanged="DgAidatlar_SelectionChanged">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Daire Numarası"/>
+                <DataGridTextColumn Header="Oturan Adı" />
+            </DataGrid.Columns>
+        </DataGrid>
+        
     </Grid>
 </Window>

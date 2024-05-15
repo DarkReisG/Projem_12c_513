@@ -12,6 +12,10 @@
             <RowDefinition/>
         </Grid.RowDefinitions>
 
+        <StackPanel HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10">
+            <Button x:Name="BtnBack" Content="Geri Dön" Click="BtnBack_Click" Margin="0,10" />
+        </StackPanel>
+
         <GroupBox Header="Bilgi Girişi" Margin="10" Grid.Row="0" HorizontalAlignment="Center" Width="500">
             <StackPanel VerticalAlignment="Center">
 

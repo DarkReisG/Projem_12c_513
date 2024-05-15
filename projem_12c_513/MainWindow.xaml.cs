@@ -8,6 +8,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using projem_12c_513.Models;
 using projem_12c_513.View;
 
 namespace projem_12c_513
@@ -25,11 +26,38 @@ namespace projem_12c_513
         {
             DaireTablosu daireTablosu = new DaireTablosu();
             daireTablosu.Show();
+            this.Close();
         }
         private void BtnGelirGider_Click(object sender, RoutedEventArgs e)
         {
             GelirGiderTablosu gelirGiderTablosu = new GelirGiderTablosu();
             gelirGiderTablosu.Show();
+            this.Close();
+        }
+        private void BtnYıllık_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+        private void BtnKasa_Click(object sender, RoutedEventArgs e)
+        {
+  
+        }
+
+        private void BtnYeni_Click(object sender, RoutedEventArgs e)
+        {
+        }
+        private void BtnEkle_Click(object sender, RoutedEventArgs e)
+        {
+        }
+        private void BtnSil_Click(object sender, RoutedEventArgs e)
+        {
+        }
+        private void BtnGüncelle_Click(object sender, RoutedEventArgs e)
+        {
+        }
+
+        private void DgAidatlar_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
         }
     }
 }

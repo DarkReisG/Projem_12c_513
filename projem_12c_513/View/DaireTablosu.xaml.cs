@@ -138,5 +138,12 @@ namespace projem_12c_513.View
             DgDaireler.SelectedItem = null;
             Temizle();
         }
+
+        private void BtnBack_Click(object sender, RoutedEventArgs e)
+        {
+            MainWindow mainWindow = new MainWindow();
+            mainWindow.Show();
+            this.Close();
+        }
     }
 }
