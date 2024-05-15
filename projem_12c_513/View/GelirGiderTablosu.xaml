@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:projem_12c_513.View"
         mc:Ignorable="d"
-        Title="GelirGiderTablosu" Height="450" Width="800">
+        Title="GelirGiderTablosu" Height="450" Width="800" WindowStartupLocation="CenterScreen">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -21,10 +21,11 @@
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" Margin="0,10,0,0" HorizontalAlignment="Center">
                     <TextBlock Text="Gider: "/>
-                    <TextBox x:Name="TbGedir" Width="200"/>
+                    <TextBox x:Name="TbGider" Width="200"/>
                 </StackPanel>
 
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+                    <Button x:Name="BtnYeni" Content="Yeni" Width="70" Height="25" Margin="0,0,10,0" Click="BtnYeni_Click"/>
                     <Button x:Name="BtnEkle" Content="Ekle" Width="70" Height="25" Click="BtnEkle_Click"/>
                     <Button x:Name="BtnSil" Content="Sil" Width="70" Height="25" Margin="10,0,0,0" Click="BtnSil_Click"/>
                     <Button x:Name="BtnGüncelle" Content="Güncelle" Width="70" Height="25" Margin="10,0,0,0" Click="BtnGüncelle_Click"/>
@@ -34,8 +35,8 @@
 
         <DataGrid x:Name="DgGelirGider" AutoGenerateColumns="False" IsReadOnly="True" MinHeight="100" Grid.Row="1" SelectionChanged="DgGelirGider_SelectionChanged">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Gelir"/>
-                <DataGridTextColumn Header="Gider"/>
+                <DataGridTextColumn Header="Gelir" Binding="{Binding Gelir}"/>
+                <DataGridTextColumn Header="Gider" Binding="{Binding Gider}"/>
             </DataGrid.Columns>
         </DataGrid>
     </Grid>

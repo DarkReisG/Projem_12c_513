@@ -12,8 +12,8 @@ namespace projem_12c_513.Models
 
         public static void Initialize()
         {
-            //Context = new AppDbContext();
-            //Context.Database.EnsureCreated();
+            Context = new AppDbContext();
+            Context.Database.EnsureCreated();
         }
     }
 }

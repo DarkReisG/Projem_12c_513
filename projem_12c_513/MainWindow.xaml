@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:projem_12c_513"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="MainWindow" Height="450" Width="800" WindowStartupLocation="CenterScreen">
     <Grid>
         <Button x:Name="BtnDaire" Content="Daire" Click="BtnDaire_Click" Margin="20,33,681,342"/>
         <Button x:Name="BtnGelirGider" Content="Gelir/Gider" Click="BtnGelirGider_Click" Margin="124,33,577,342" />

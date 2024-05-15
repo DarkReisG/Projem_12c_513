@@ -10,16 +10,17 @@ using Microsoft.EntityFrameworkCore;
 namespace projem_12c_513.Models
 {
     [Table("Daire")]
-    public class DaireNo
+    public class Daire
     {
-        //[Key]
-        //public int Id { get; set; }
+        [Key]
+        public int Id { get; set; }
 
-        //[Required]
-        //[MaxLength(45)]
-        //public int /*DaireNo*/ { get; set; }
-        //[Required]
-        //[MaxLength(45)]
-        //public string /*OturanAdi*/ { get; set; }
+        [Required]
+        [MaxLength(45)]
+        public int DaireNumarasi { get; set; }
+
+        [Required]
+        [MaxLength(45)]
+        public string OturanAdi { get; set; }
     }
 }
