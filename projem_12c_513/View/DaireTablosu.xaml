@@ -32,10 +32,10 @@
             </StackPanel>
         </GroupBox>
 
-        <DataGrid x:Name="DgDaireler" AutoGenerateColumns="False" IsReadOnly="True" MinHeight="100" Grid.Row="1" SelectionChanged="DgKategoriler_SelectionChanged">
+        <DataGrid x:Name="DgDaireler" AutoGenerateColumns="False" IsReadOnly="True" MinHeight="100" Grid.Row="1" SelectionChanged="DgDaireler_SelectionChanged">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Daire Numarası" Binding="{Binding DaireNo}"/>
-                <DataGridTextColumn Header="Oturan Adı" Binding="{Binding OturanAdi}"/>
+                <DataGridTextColumn Header="Daire Numarası"/>
+                <DataGridTextColumn Header="Oturan Adı"/>
             </DataGrid.Columns>
         </DataGrid>
     </Grid>

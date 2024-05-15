@@ -23,5 +23,18 @@ namespace projem_12c_513.View
         {
             InitializeComponent();
         }
+        private void BtnEkle_Click(object sender, RoutedEventArgs e)
+        {
+        }
+        private void BtnSil_Click(object sender, RoutedEventArgs e)
+        {
+        }
+        private void BtnGüncelle_Click(object sender, RoutedEventArgs e)
+        {
+        }
+
+        private void DgGelirGider_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+        }
     }
 }
