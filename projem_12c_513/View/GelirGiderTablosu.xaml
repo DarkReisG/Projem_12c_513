@@ -1,0 +1,42 @@
+﻿<Window x:Class="projem_12c_513.View.GelirGiderTablosu"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:projem_12c_513.View"
+        mc:Ignorable="d"
+        Title="GelirGiderTablosu" Height="450" Width="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+
+        <GroupBox Header="Bilgi Girişi" Margin="10" Grid.Row="0" HorizontalAlignment="Center" Width="500">
+            <StackPanel VerticalAlignment="Center">
+
+                <StackPanel Orientation="Horizontal" Margin="0,10,0,0" HorizontalAlignment="Center">
+                    <TextBlock Text="Gelir:"/>
+                    <TextBox x:Name="TbGelir" Width="200" Margin="10,0,0,0"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,10,0,0" HorizontalAlignment="Center">
+                    <TextBlock Text="Gider: "/>
+                    <TextBox x:Name="TbGedir" Width="200"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+                    <Button x:Name="BtnEkle" Content="Ekle" Width="70" Height="25" Click="BtnEkle_Click"/>
+                    <Button x:Name="BtnSil" Content="Sil" Width="70" Height="25" Margin="10,0,0,0" Click="BtnSil_Click"/>
+                    <Button x:Name="BtnGüncelle" Content="Güncelle" Width="70" Height="25" Margin="10,0,0,0" Click="BtnGüncelle_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </GroupBox>
+
+        <DataGrid x:Name="DgGelirGider" AutoGenerateColumns="False" IsReadOnly="True" MinHeight="100" Grid.Row="1" SelectionChanged="DgKategoriler_SelectionChanged">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Gelir" Binding="{Binding Gelir}"/>
+                <DataGridTextColumn Header="Gider" Binding="{Binding Gider}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Window>

@@ -7,6 +7,9 @@
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
     <Grid>
-
+        <Button x:Name="BtnDaire" Content="Daire" Width="70" Click="BtnDaire_Click" Margin="35,33,695,368"/>
+        <Button x:Name="BtnGelirGider" Content="Gelir/Gider" Width="70" Click="BtnEkle_Click" Margin="124,33,606,368" />
+        <Button x:Name="BtnYıllıkRapor" Content="Yıllık Raporu" Width="70" Click="BtnYıllıkRapor_Click" Margin="35,82,695,319"/>
+        <Button x:Name="BtnKasa" Content="Kasa" Width="70" Click="BtnKasa_Click" Margin="124,82,606,319"/>
     </Grid>
 </Window>
