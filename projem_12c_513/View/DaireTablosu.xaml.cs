@@ -121,6 +121,7 @@ namespace projem_12c_513.View
                 Listele();
                 Temizle();
             }
+        
         }
 
         private void Temizle()

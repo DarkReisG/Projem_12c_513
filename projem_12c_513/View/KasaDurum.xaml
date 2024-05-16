@@ -1,0 +1,15 @@
+﻿<Window x:Class="projem_12c_513.View.KasaDurum"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:projem_12c_513.View"
+        mc:Ignorable="d"
+        Title="KasaDurum" Height="450" Width="800" Initialized="Window_Initialized">
+    <Grid>
+        <StackPanel>
+            <Button x:Name="BtnBack" Content="Geri Dön" Click="BtnBack_Click" Width="100" Height="50" Margin="38,119,662,265" />
+        </StackPanel>
+        <TextBlock Name="TbKasa" Margin="331,193,331,193" />
+    </Grid>
+</Window>

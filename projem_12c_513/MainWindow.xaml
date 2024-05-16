@@ -27,7 +27,7 @@
             </StackPanel>
         </GroupBox>
 
-        <DataGrid x:Name="DgDaireler" AutoGenerateColumns="False" MinHeight="100" Grid.Row="1" SelectionChanged="DgAidatlar_SelectionChanged" CanUserAddRows="False">
+        <DataGrid x:Name="DgDaireler" AutoGenerateColumns="False" MinHeight="100" Grid.Row="1" CanUserAddRows="False">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="Daire Numarası" Width="100" Binding="{Binding Daire.DaireNumarasi}" IsReadOnly="True"/>
                 <DataGridCheckBoxColumn Header="Ocak" Width="*" Binding="{Binding Ocak}" />

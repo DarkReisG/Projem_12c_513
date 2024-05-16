@@ -14,6 +14,7 @@ namespace projem_12c_513
         public MainWindow()
         {
             InitializeComponent();
+            Listele();
         }
         private void BtnDaire_Click(object sender, RoutedEventArgs e)
         {
@@ -33,49 +34,73 @@ namespace projem_12c_513
         }
         private void BtnKasa_Click(object sender, RoutedEventArgs e)
         {
-
+            KasaDurum kasaDurum = new KasaDurum();
+            kasaDurum.Show();
+            this.Close();
+        }
+        private void Listele()
+        {
+            var DaireNo = Db.Context.Aidatlar.Include(i=>i.Daire).ToList();
+            DgDaireler.ItemsSource = DaireNo;
         }
 
         private void BtnSil_Click(object sender, RoutedEventArgs e)
         {
+
+            Aidat? seçiliDaire = (Aidat)DgDaireler.SelectedItem;
+            if (seçiliDaire != null)
+            {
+                var cevap = MessageBox.Show("Seçili Daire silinecek. Devam edilsin mi?", "Sil", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+                if (cevap == MessageBoxResult.Yes)
+                {
+                    try
+                    {
+                        Db.Context.Aidatlar.Remove(seçiliDaire);
+                        Db.Context.SaveChanges();
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show("Silme işlemi sırasında bir hata oluştu.", "Hata", MessageBoxButton.OK, MessageBoxImage.Error);
+                    }
+                    Listele();
+                }
+            }
         }
         private void BtnGüncelle_Click(object sender, RoutedEventArgs e)
         {
             Aidat? seçiliDaire = (Aidat)DgDaireler.SelectedItem;
-            var model = Db.Context.Aidatlar.Where(w => w.DaireId == seçiliDaire.Id).FirstOrDefault();
-            if (model != null && seçiliDaire != null)
+            if(seçiliDaire!=null)
             {
-                model.Ocak = seçiliDaire.Ocak;
-                model.Subat = seçiliDaire.Subat;
-                model.Mart = seçiliDaire.Mart;
-                model.Nisan = seçiliDaire.Nisan;
-                model.Mayis = seçiliDaire.Mayis;
-                model.Haziran = seçiliDaire.Haziran;
-                model.Temmuz = seçiliDaire.Temmuz;
-                model.Agustos = seçiliDaire.Agustos;
-                model.Eylul = seçiliDaire.Eylul;
-                model.Ekim = seçiliDaire.Ekim;
-                model.Kasim = seçiliDaire.Kasim;
-                model.Aralik = seçiliDaire.Aralik;
-                Db.Context.Update(model);
-                Db.Context.SaveChanges();
+                var model = Db.Context.Aidatlar.Where(w => w.DaireId == seçiliDaire.Id).FirstOrDefault();
+                if (model != null)
+                {
+                    model.Ocak = seçiliDaire.Ocak;
+                    model.Subat = seçiliDaire.Subat;
+                    model.Mart = seçiliDaire.Mart;
+                    model.Nisan = seçiliDaire.Nisan;
+                    model.Mayis = seçiliDaire.Mayis;
+                    model.Haziran = seçiliDaire.Haziran;
+                    model.Temmuz = seçiliDaire.Temmuz;
+                    model.Agustos = seçiliDaire.Agustos;
+                    model.Eylul = seçiliDaire.Eylul;
+                    model.Ekim = seçiliDaire.Ekim;
+                    model.Kasim = seçiliDaire.Kasim;
+                    model.Aralik = seçiliDaire.Aralik;
+                    Db.Context.Update(model);
+                    Db.Context.SaveChanges();
+                }
+            }
+            else if (DgDaireler.SelectedItem == null)
+            {
+                MessageBox.Show("Lütfen bir öğe seçin.", "Uyarı", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
 
 
         }
 
-        private void DgAidatlar_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            Aidat? seçiliDaire = (Aidat)DgDaireler.SelectedItem;
-            if (seçiliDaire is not null)
-                CbDaireNo.Text = seçiliDaire.Daire.DaireNumarasi.ToString();
-        }
 
         private void Window_Initialized(object sender, EventArgs e)
         {
-            var model = Db.Context.Daire.ToList();
-            foreach (var item in model)
-                CbDaireNo.Items.Add(item.DaireNumarasi);
             var DgList = Db.Context.Aidatlar.Include(i => i.Daire).ToList();
             if (DgList.Count > 0)
                 DgDaireler.ItemsSource = Db.Context.Aidatlar.Include(i => i.Daire).ToList();
