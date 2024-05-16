@@ -30,7 +30,9 @@ namespace projem_12c_513
         }
         private void BtnYıllık_Click(object sender, RoutedEventArgs e)
         {
-
+            YillikToplam yillikRapor= new YillikToplam();
+            yillikRapor.Show();
+            this.Close();
         }
         private void BtnKasa_Click(object sender, RoutedEventArgs e)
         {

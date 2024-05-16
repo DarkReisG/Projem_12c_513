@@ -26,15 +26,6 @@ namespace projem_12c_513.View
             InitializeComponent();
         }
 
-        private void Window_Initialized(object sender, EventArgs e)
-        {
-            var model = Db.Context.GelirGiderler.FirstOrDefault();
-            if (model != null)
-            {
-                TbKasa.Text = model.Gelir.ToString();
-            }
-        }
-
           private void BtnBack_Click(object sender, RoutedEventArgs e)
         {
             MainWindow mainWindow = new MainWindow();

@@ -16,5 +16,9 @@ namespace projem_12c_513.Models
         [Required]
         [MaxLength(45)]
         public string OturanAdi { get; set; }
+
+        [Required]
+        [DataType(DataType.Date)]
+        public DateTime KayıtTarih {  get; set; }
     }
 }

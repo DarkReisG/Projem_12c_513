@@ -33,10 +33,11 @@ namespace projem_12c_513.View
                 return;
             }
 
-            Daire daire = new Daire()
+                Daire daire = new Daire()
             {
                 DaireNumarasi = int.Parse(TbDaireNo.Text),
-                OturanAdi = TbOturanAdi.Text
+                OturanAdi = TbOturanAdi.Text,
+                KayıtTarih=KayıtTarihi.SelectedDate.Value,
             };
             Db.Context.Daire.Add(daire);
             Db.Context.SaveChanges();
@@ -127,6 +128,7 @@ namespace projem_12c_513.View
         private void Temizle()
         {
             TbDaireNo.Clear();
+            KayıtTarihi.Text="";
             TbOturanAdi.Clear();
             TbDaireNo.Focus();
         }
@@ -137,6 +139,7 @@ namespace projem_12c_513.View
             if (seçiliDaire is not null)
             {
                 TbOturanAdi.Text = seçiliDaire.OturanAdi;
+                KayıtTarihi.Text = seçiliDaire.KayıtTarih.ToShortDateString();
                 TbDaireNo.Text = seçiliDaire.DaireNumarasi.ToString();
             }
         }

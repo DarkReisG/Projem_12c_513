@@ -1,0 +1,24 @@
+﻿<Window x:Class="projem_12c_513.View.YillikToplam"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:projem_12c_513.View"
+        mc:Ignorable="d"
+        Title="YillikToplam" Height="450" Width="800" WindowStartupLocation="CenterScreen" Initialized="Window_Initialized">
+    <Grid Margin="0,0,0,29">
+        <StackPanel HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10">
+            <Button x:Name="BtnBack" Content="Geri Dön" Click="BtnBack_Click" Margin="0,10" />
+            <Button x:Name="BtnToplam" Content="Toplamı göster" Click="BtnToplam_Click" Margin="0,1" />
+        </StackPanel>
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Top" Margin="10">
+            <Label Name="label"/>
+        </StackPanel>
+        <DataGrid x:Name="DgGelirGider" AutoGenerateColumns="False" IsReadOnly="True" MinHeight="100" Margin="0,111,0,0">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Gelir" Binding="{Binding Gelir}" Width="*"/>
+                <DataGridTextColumn Header="Gider" Binding="{Binding Gider}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Window>

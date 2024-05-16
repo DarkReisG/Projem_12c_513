@@ -5,10 +5,15 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:projem_12c_513.View"
         mc:Ignorable="d"
-        Title="KasaDurum" Height="450" Width="800" Initialized="Window_Initialized">
+        Title="KasaDurum" Height="450" Width="800" >
     <Grid>
-        <StackPanel>
-            <Button x:Name="BtnBack" Content="Geri Dön" Click="BtnBack_Click" Width="100" Height="50" Margin="38,119,662,265" />
+        <StackPanel HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10" >
+            <Button x:Name="BtnBack" Content="Geri Dön" Click="BtnBack_Click" Margin="0,10" />
+        </StackPanel>
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Label>Burayı Yapamadım :(  ----AMP12/C 513
+                
+            </Label>
         </StackPanel>
         <TextBlock Name="TbKasa" Margin="331,193,331,193" />
     </Grid>
