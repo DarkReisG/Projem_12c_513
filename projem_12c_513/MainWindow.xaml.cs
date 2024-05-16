@@ -65,10 +65,8 @@ namespace projem_12c_513
         {
             var model = Db.Context.Daire.ToList();
             foreach (var item in model)
-            {
                 CbDaireNo.Items.Add(item.DaireNumarasi);
-
-            }
+            DgDaireler.ItemsSource = model;
         }
     }
 }
