@@ -1,16 +1,8 @@
-﻿using System.Data.Common;
-using System.Text;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
+﻿using Microsoft.EntityFrameworkCore;
 using projem_12c_513.Models;
 using projem_12c_513.View;
+using System.Windows;
+using System.Windows.Controls;
 
 namespace projem_12c_513
 {
@@ -41,24 +33,42 @@ namespace projem_12c_513
         }
         private void BtnKasa_Click(object sender, RoutedEventArgs e)
         {
-  
+
         }
 
-        private void BtnYeni_Click(object sender, RoutedEventArgs e)
-        {
-        }
-        private void BtnEkle_Click(object sender, RoutedEventArgs e)
-        {
-        }
         private void BtnSil_Click(object sender, RoutedEventArgs e)
         {
         }
         private void BtnGüncelle_Click(object sender, RoutedEventArgs e)
         {
+            Aidat? seçiliDaire = (Aidat)DgDaireler.SelectedItem;
+            var model = Db.Context.Aidatlar.Where(w => w.DaireId == seçiliDaire.Id).FirstOrDefault();
+            if (model != null && seçiliDaire != null)
+            {
+                model.Ocak = seçiliDaire.Ocak;
+                model.Subat = seçiliDaire.Subat;
+                model.Mart = seçiliDaire.Mart;
+                model.Nisan = seçiliDaire.Nisan;
+                model.Mayis = seçiliDaire.Mayis;
+                model.Haziran = seçiliDaire.Haziran;
+                model.Temmuz = seçiliDaire.Temmuz;
+                model.Agustos = seçiliDaire.Agustos;
+                model.Eylul = seçiliDaire.Eylul;
+                model.Ekim = seçiliDaire.Ekim;
+                model.Kasim = seçiliDaire.Kasim;
+                model.Aralik = seçiliDaire.Aralik;
+                Db.Context.Update(model);
+                Db.Context.SaveChanges();
+            }
+
+
         }
 
         private void DgAidatlar_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
+            Aidat? seçiliDaire = (Aidat)DgDaireler.SelectedItem;
+            if (seçiliDaire is not null)
+                CbDaireNo.Text = seçiliDaire.Daire.DaireNumarasi.ToString();
         }
 
         private void Window_Initialized(object sender, EventArgs e)
@@ -66,7 +76,10 @@ namespace projem_12c_513
             var model = Db.Context.Daire.ToList();
             foreach (var item in model)
                 CbDaireNo.Items.Add(item.DaireNumarasi);
-            DgDaireler.ItemsSource = model;
+            var DgList = Db.Context.Aidatlar.Include(i => i.Daire).ToList();
+            if (DgList.Count > 0)
+                DgDaireler.ItemsSource = Db.Context.Aidatlar.Include(i => i.Daire).ToList();
+            else DgDaireler.ItemsSource = null;
         }
     }
 }

@@ -39,8 +39,8 @@
 
         <DataGrid x:Name="DgDaireler" AutoGenerateColumns="False" IsReadOnly="True" MinHeight="100" Grid.Row="1" SelectionChanged="DgDaireler_SelectionChanged">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Daire Numarası" Binding="{Binding DaireNumarasi}"/>
-                <DataGridTextColumn Header="Oturan Adı" Binding="{Binding OturanAdi}"/>
+                <DataGridTextColumn Header="Daire Numarası" Binding="{Binding DaireNumarasi}" Width="*"/>
+                <DataGridTextColumn Header="Oturan Adı" Binding="{Binding OturanAdi}" Width="*"/>
             </DataGrid.Columns>
         </DataGrid>
     </Grid>

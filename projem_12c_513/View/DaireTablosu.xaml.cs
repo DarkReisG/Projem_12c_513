@@ -1,17 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using projem_12c_513.Models;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
-using projem_12c_513.Models;
 
 namespace projem_12c_513.View
 {
@@ -49,10 +38,28 @@ namespace projem_12c_513.View
                 DaireNumarasi = int.Parse(TbDaireNo.Text),
                 OturanAdi = TbOturanAdi.Text
             };
+            Db.Context.Daire.Add(daire);
+            Db.Context.SaveChanges();
+            Aidat aidat = new Aidat()
+            {
+                DaireId = daire.Id,
+                Ocak=false,
+                Subat = false,
+                Mart = false,
+                Nisan = false,
+                Mayis = false,
+                Haziran = false,
+                Temmuz = false,
+                Agustos = false,
+                Eylul = false,
+                Ekim = false,
+                Kasim = false,
+                Aralik = false
+            };
 
             try
             {
-                Db.Context.Daire.Add(daire);
+                Db.Context.Aidatlar.Add(aidat);
                 Db.Context.SaveChanges();
                 Listele();
                 Temizle();
@@ -126,7 +133,7 @@ namespace projem_12c_513.View
         private void DgDaireler_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             Daire? seçiliDaire = (Daire)DgDaireler.SelectedItem;
-            if(seçiliDaire is not null)
+            if (seçiliDaire is not null)
             {
                 TbOturanAdi.Text = seçiliDaire.OturanAdi;
                 TbDaireNo.Text = seçiliDaire.DaireNumarasi.ToString();

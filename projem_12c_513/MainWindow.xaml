@@ -21,53 +21,27 @@
         </StackPanel>
 
         <GroupBox Header="Bilgi Girişi" Margin="10" Grid.Row="0" HorizontalAlignment="Center" Width="600">
-            <StackPanel VerticalAlignment="Center">
-
-                <StackPanel Orientation="Horizontal" Margin="0,10,0,0" HorizontalAlignment="Center">
-                    <TextBlock Text="Daire Numarası: "/>
-                    <ComboBox x:Name="CbDaireNo" Grid.Row="0"></ComboBox>
-                </StackPanel>
-                <!--<StackPanel Orientation="Horizontal" Margin="0,10,0,0" HorizontalAlignment="Center">
-                    <CheckBox Name="CbOcak">Ocak</CheckBox>
-                    <CheckBox Name="CbSubat">Şubat</CheckBox>
-                    <CheckBox Name="CbMart">Mart</CheckBox>
-                    <CheckBox Name="CbNisan">Nisan</CheckBox>
-                    <CheckBox Name="CbMayis">Mayıs</CheckBox>
-                    <CheckBox Name="CbHaziran">Haziran</CheckBox>
-                    <CheckBox Name="CbTemmuz">Temmuz</CheckBox>
-                    <CheckBox Name="CbAgustos">Ağustos</CheckBox>
-                </StackPanel>
-                <StackPanel Orientation="Horizontal" Margin="0,10,0,0" HorizontalAlignment="Center">
-                    <CheckBox Name="CbEylul">Eylül</CheckBox>
-                    <CheckBox Name="CbOcak">Ekim</CheckBox>
-                    <CheckBox Name="CbOcak">Kasım</CheckBox>
-                    <CheckBox Name="CbOcak">Aralık</CheckBox>
-                </StackPanel>-->
-
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
-                    <Button x:Name="BtnYeni" Content="Yeni" Width="70" Height="25" Margin="0,0,10,0" Click="BtnYeni_Click"/>
-                    <Button x:Name="BtnEkle" Content="Ekle" Width="70" Height="25" Click="BtnEkle_Click"/>
-                    <Button x:Name="BtnSil" Content="Sil" Width="70" Height="25" Margin="10,0,0,0" Click="BtnSil_Click"/>
-                    <Button x:Name="BtnGüncelle" Content="Güncelle" Width="70" Height="25" Margin="10,0,0,0" Click="BtnGüncelle_Click"/>
-                </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
+                <Button x:Name="BtnGüncelle" Content="Güncelle" Width="70" Height="25" Click="BtnGüncelle_Click"/>
+                <Button x:Name="BtnSil" Content="Sil" Width="70" Height="25" Click="BtnSil_Click" Margin="10,0,0,0"/>
             </StackPanel>
         </GroupBox>
 
-        <DataGrid x:Name="DgDaireler" AutoGenerateColumns="False" IsReadOnly="True" MinHeight="100" Grid.Row="1" SelectionChanged="DgAidatlar_SelectionChanged">
+        <DataGrid x:Name="DgDaireler" AutoGenerateColumns="False" MinHeight="100" Grid.Row="1" SelectionChanged="DgAidatlar_SelectionChanged" CanUserAddRows="False">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Daire Numarası"/>
-                <DataGridCheckBoxColumn Header="Ocak" />
-                <DataGridCheckBoxColumn Header="Şubat" />
-                <DataGridCheckBoxColumn Header="Mart" />
-                <DataGridCheckBoxColumn Header="Nisan" />
-                <DataGridCheckBoxColumn Header="Mayıs" />
-                <DataGridCheckBoxColumn Header="Haziran" />
-                <DataGridCheckBoxColumn Header="Temmuz" />
-                <DataGridCheckBoxColumn Header="Ağustos" />
-                <DataGridCheckBoxColumn Header="Eylül" />
-                <DataGridCheckBoxColumn Header="Ekim" />
-                <DataGridCheckBoxColumn Header="Kasım" />
-                <DataGridCheckBoxColumn Header="Aralık" />
+                <DataGridTextColumn Header="Daire Numarası" Width="100" Binding="{Binding Daire.DaireNumarasi}" IsReadOnly="True"/>
+                <DataGridCheckBoxColumn Header="Ocak" Width="*" Binding="{Binding Ocak}" />
+                <DataGridCheckBoxColumn Header="Şubat" Width="*" Binding="{Binding Subat}" />
+                <DataGridCheckBoxColumn Header="Mart" Width="*" Binding="{Binding Mart}" />
+                <DataGridCheckBoxColumn Header="Nisan" Width="*" Binding="{Binding Nisan}" />
+                <DataGridCheckBoxColumn Header="Mayıs" Width="*" Binding="{Binding Mayıs}" />
+                <DataGridCheckBoxColumn Header="Haziran" Width="*" Binding="{Binding Haziran}" />
+                <DataGridCheckBoxColumn Header="Temmuz" Width="*" Binding="{Binding Temmuz}" />
+                <DataGridCheckBoxColumn Header="Ağustos" Width="*" Binding="{Binding Agustos}" />
+                <DataGridCheckBoxColumn Header="Eylül" Width="*" Binding="{Binding Eylul}" />
+                <DataGridCheckBoxColumn Header="Ekim" Width="*" Binding="{Binding Ekim}" />
+                <DataGridCheckBoxColumn Header="Kasım" Width="*" Binding="{Binding Kasim}" />
+                <DataGridCheckBoxColumn Header="Aralık" Width="*" Binding="{Binding Aralik}" />
             </DataGrid.Columns>
         </DataGrid>
         

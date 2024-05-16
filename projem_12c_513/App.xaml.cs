@@ -1,7 +1,5 @@
-﻿using System.Configuration;
-using System.Data;
+﻿using projem_12c_513.Models;
 using System.Windows;
-using projem_12c_513.Models;
 
 namespace projem_12c_513
 {

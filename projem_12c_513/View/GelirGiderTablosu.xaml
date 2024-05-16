@@ -39,8 +39,8 @@
 
         <DataGrid x:Name="DgGelirGider" AutoGenerateColumns="False" IsReadOnly="True" MinHeight="100" Grid.Row="1" SelectionChanged="DgGelirGider_SelectionChanged">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Gelir" Binding="{Binding Gelir}"/>
-                <DataGridTextColumn Header="Gider" Binding="{Binding Gider}"/>
+                <DataGridTextColumn Header="Gelir" Binding="{Binding Gelir}" Width="*"/>
+                <DataGridTextColumn Header="Gider" Binding="{Binding Gider}" Width="*"/>
             </DataGrid.Columns>
         </DataGrid>
     </Grid>

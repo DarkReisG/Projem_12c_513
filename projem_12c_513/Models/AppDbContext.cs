@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 
 namespace projem_12c_513.Models
 {
@@ -13,6 +8,9 @@ namespace projem_12c_513.Models
         public DbSet<Daire> Daire { get; set; }
 
         public DbSet<GelirGider> GelirGiderler { get; set; }
+
+        public DbSet<Aidat> Aidatlar{ get; set; }
+
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             optionsBuilder
